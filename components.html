@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components: THL, Triangular Harmonic Launcher</title>
+  <meta name="description" content="The microphones, Pico, servo, base, launcher and code in THL, the Triangular Harmonic Launcher, and how each was tested.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23ffb547' stroke-width='2'/><circle cx='16' cy='16' r='6' fill='%23ffb547'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=20">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Pages"><b>THL</b><ul><li><a href="index.html">Overview</a></li><li><a href="components.html" aria-current="page">Components</a></li><li><a href="demo.html">Final demo</a></li></ul></nav>
+
+<main id="main" class="page">
+<header class="head duo">
+  <h1>Components</h1>
+  <p class="lede">The system uses three sound sensors, a Raspberry Pi Pico 2 W, a servo and a launcher. This page describes the function of each component and how it was tested.</p>
+</header>
+
+<section class="section split trio" id="mics" style="padding-top:0">
+  <div class="stick">
+    <h2>Sound sensors</h2>
+    <p>The turret uses three KY-037 modules. Each has a microphone and a comparator, which switches its output on when the sound level passes a threshold. A potentiometer on the module sets that threshold.</p>
+    <p>Calibration is critical. If the threshold is too low, the output stays on. If it is too high, the sensor triggers on a later peak or misses the clap.</p>
+    <h3>Testing</h3>
+    <p>Each potentiometer was adjusted until the indicator light was off in a quiet room and flashed on a clap. A trigger count in a quiet room then confirmed zero false triggers on all three sensors.</p>
+  </div>
+  <div class="show">
+  <div class="fig" id="micfig">
+    <canvas style="height:20rem" role="img" aria-label="Sketch of a clap waveform with the trigger level and the mic's on/off output"></canvas>
+    <div class="control"><label for="sens">Sensitivity</label><input id="sens" type="range" min="0" max="100" value="68"></div>
+    <p id="sensout" role="status"></p>
+    <p class="note">Illustrative waveform. The sensor output is digital, so it reports only on or off.</p>
+  </div>
+  
+  </div>
+  <figure class="media" data-media="mic-test">
+  <div class="slot"><p>Sound sensor during the clap test<small>Photo or video coming soon</small></p></div>
+  <figcaption>Clap test: Mic 1 powered at the front edge of the base, with its signal wires running to the Pico.</figcaption>
+</figure>
+</section>
+
+<section class="section split" id="pico">
+  <div class="stick">
+    <h2>Raspberry Pi Pico 2 W</h2>
+    <p>The Pico records the arrival times, calculates the angle and controls the servo. Timing precision is essential because sound crosses the array in less than 770 µs.</p>
+    <p>Interrupts in MicroPython typically respond 15 to 25 µs late, and up to 100 µs late, which is too slow for this measurement. The program instead checks all three inputs in a continuous loop, once every 0.40 µs.</p>
+    <h3>Testing</h3>
+    <p>The 0.40 µs loop time was measured on the Pico itself. When one sensor’s signal was not being received, a loopback test between two pins showed that the Pico was working and the fault was a jumper wire.</p>
+  </div>
+  <div class="show">
+  <figure class="fig" id="picofig"><figcaption>How far off each method can be, next to the longest possible gap between two mics. In 100 µs, sound travels 34 mm. In 0.40 µs, it travels 0.14 mm.</figcaption></figure>
+  <figure class="media" data-media="pico-test">
+  <div class="slot"><p>Pico during the clap test<small>Photo or video coming soon</small></p></div>
+  <figcaption>Clap test: the Pico (lower left) running the program, powered over USB and connected to the sensors and servo.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="section split trio" id="servo">
+  <div class="stick">
+    <h2>Servo</h2>
+    <p>The servo holds an angle set by the width of a control pulse. A pulse of 1510 µs points the turret straight ahead, and each degree of rotation changes the pulse by 10.67 µs.</p>
+    <p>Rotation is limited to 80° on each side to stay clear of the mechanical stops. The program waits 600 ms after each movement before listening again, so servo motion does not affect the sensors.</p>
+    <h3>Testing</h3>
+    <p>The pulse widths at 90° on each side were measured as 550 and 2470 µs, and the calibration was calculated from those values. With the servo holding its position, its noise did not trigger any sensor.</p>
+  </div>
+  <div class="show">
+  <div class="fig" id="servofig">
+    <canvas style="height:20rem" role="img" aria-label="The turret's angle and the matching servo pulse"></canvas>
+    <div class="control"><label for="ang">Turret angle: <output id="angout"></output></label><input id="ang" type="range" min="-80" max="80" value="-29"></div>
+  </div>
+  
+  </div>
+  <figure class="media" data-media="servo-test">
+  <div class="slot"><p>Servo during the clap test<small>Photo or video coming soon</small></p></div>
+  <figcaption>Clap test, close-up: the servo turns left after the first clap and right after the second. The marks on the base show the angle.</figcaption>
+</figure>
+</section>
+
+<section class="section split" id="base">
+  <div class="stick">
+    <h2>Base</h2>
+    <p>The base is a hexagonal plate with six microphone slots and a center slot for the servo. The current design uses every other microphone slot. The program uses the same positions as the drawing.</p>
+    <p>The microphones face upward at the same height and stay fixed while the turret rotates, so the calculated direction is also the servo angle.</p>
+    <h3>Fabrication</h3>
+    <p>The plate was designed in SolidWorks and cut from 1/4 inch MDF. The assembled base holds the sensors, servo, Pico and breadboard, with angle markings around the servo for checking its position. <a href="media/Turret_Base.pdf">View the full drawing (PDF)</a>.</p>
+  </div>
+  <div class="show">
+    <figure class="media" data-media="base-drawing">
+  <div class="slot"><p>SolidWorks drawing of the base<small>Drawing coming soon</small></p></div>
+  <figcaption>SolidWorks drawing of the base, top and isometric views.</figcaption>
+</figure>
+    <div class="gallery"><figure class="fig" id="basefig"><figcaption>Mic positions from above, in inches. Filled circles are in use. The outline is not to scale.</figcaption></figure><figure class="media" data-media="base-photo">
+  <div class="slot"><p>The finished base with three mics mounted<small>Photo coming soon</small></p></div>
+  <figcaption>The assembled base with the electronics mounted.</figcaption>
+</figure></div>
+  </div>
+</section>
+
+<section class="section split" id="launcher">
+  <div class="stick">
+    <h2>Launcher</h2>
+    <p>The launcher sits on top of the turret. When the system detects a clap, the servo turns the launcher to the calculated angle so that it faces the source. Two motorized wheels grip a small flat packet and launch it in that direction.</p>
+  </div>
+  <div><figure class="media" data-media="build">
+  <div class="slot"><p>Launcher on the turret<small>Photo coming soon</small></p></div>
+  <figcaption>The launcher mounted on the turret.</figcaption>
+</figure></div>
+</section>
+
+<section class="section split" id="code">
+  <div class="stick">
+    <h2>Code</h2>
+    <p>The system runs from a single MicroPython program of about 290 lines, <code>test_aim.py</code>, which repeats three stages.</p>
+    <ol class="steps" style="margin-top:2.5rem">
+      <li><span><strong>Detection.</strong> Wait for the first microphone to trigger, then record the arrival times of the other two within a 900 µs window.</span></li>
+      <li><span><strong>Localization.</strong> Reject physically impossible times, then find the best-fitting direction in 1° steps, refined to 0.1°.</span></li>
+      <li><span><strong>Actuation.</strong> Convert the angle to a pulse width, move the servo, and wait for it to settle.</span></li>
+    </ol>
+    <p style="margin-top:2rem"><a href="code/test_aim.py">View the full program (test_aim.py)</a></p>
+  </div>
+  <div>
+<h3 class="sub first">Detection</h3>
+    <p>This loop runs after the first microphone triggers. Each pass reads all three inputs at once, and <code>new</code> marks any microphone that has just changed. Every pass takes the same time, so the pass count <code>t</code> serves as the clock. The viper compiler and disabled interrupts keep the timing consistent.</p>
+<pre tabindex="0" aria-label="Detection loop from test_aim.py">t = 1
+while t &lt; n:
+    new = ((gpio[0] &amp; mask) ^ idle) &amp; (~seen)
+    if new != 0:
+        if new &amp; b0:
+            buf[0] = t
+        if new &amp; b1:
+            buf[1] = t
+        if new &amp; b2:
+            buf[2] = t
+        seen = seen | new
+        if seen == mask:
+            return seen
+    t += 1</pre>
+    <h3 class="sub">Localization</h3>
+    <p>For a source at angle θ, the expected arrival time at a microphone mounted at angle α is:</p>
+    <p class="formula">t = −(r / c) · cos(θ − α)</p>
+    <p>Here r is the 6 inch distance from the center to the microphone and c is the speed of sound, about 343 m/s. The program compares the expected times for all 360 whole degrees with the measured times and keeps the angle with the smallest squared error. A second search refines it to 0.1°.</p>
+<pre tabindex="0" aria-label="Direction search from test_aim.py"><i># Coarse search: 1 degree steps using the precomputed table.</i>
+best_d, best_e = 0, 1e30
+for d in range(360):
+    e = self._err(self.table[d], meas)
+    if e &lt; best_e:
+        best_d, best_e = d, e</pre>
+    <h3 class="sub">Actuation</h3>
+    <p>The angle is converted to a pulse width using the measured calibration of 1510 µs at center and 10.67 µs per degree. The program then waits 600 ms for the servo to settle and stops the pulses, so electrical noise from the servo cannot trigger the microphones.</p>
+<pre tabindex="0" aria-label="Servo function from test_aim.py">def aim(deg):
+    d = -deg if REVERSE else deg
+    servo.duty_ns(int((CENTER_US + d * US_PER_DEG) * 1000))
+    time.sleep_ms(SETTLE_MS)
+    if not HOLD:
+        servo.duty_ns(0)  <i># servo goes limp; turret stays put unless pushed</i></pre>
+    <h3 class="sub">Results</h3>
+<pre tabindex="0" aria-label="Bench test results">[0, 283, 549] µs   ->  29 deg   <i># 29° left</i>
+[0, 437, 416] µs   ->  -2 deg   <i># 2° right</i>
+[0, 106, 823] µs   ->  ignored  <i># over the 770 µs limit</i></pre>
+    <p class="note">Arrival times at Mics 1, 2 and 3 recorded in three bench tests, with the direction the program calculates for each.</p>
+  </div>
+</section>
+
+<section class="section split" id="wiring">
+  <div class="stick"><h2>Wiring</h2><p>The sensors run at 3.3 V to keep their outputs within the Pico’s input range. The servo runs at 5 V from USB. All components share a common ground.</p></div>
+  <table>
+    <thead><tr><th scope="col">Pico pin</th><th scope="col">Goes to</th></tr></thead>
+    <tbody>
+      <tr><td>GP2</td><td><span class="m1">Mic 1</span>, front, 0°</td></tr>
+      <tr><td>GP4</td><td><span class="m2">Mic 2</span>, back left, 120°</td></tr>
+      <tr><td>GP6</td><td><span class="m3">Mic 3</span>, back right, 240°</td></tr>
+      <tr><td>GP15</td><td>Servo signal</td></tr>
+      <tr><td>3V3</td><td>Power for the mics</td></tr>
+      <tr><td>VBUS</td><td>Power for the servo</td></tr>
+      <tr><td>GND</td><td>Ground for the mics and servo</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section split" id="planned">
+  <h2>Future work</h2>
+  <div>
+    <p><strong>Six microphones.</strong> In simulation, using all six slots made the direction about 1.5 times more accurate and allowed the program to exclude a faulty reading.</p>
+  </div>
+</section>
+</main>
+
+<footer><span>THL, Triangular Harmonic Launcher</span><span>ENGR 1050, University of Pennsylvania, Fall 2026</span></footer>
+<script src="wave.js?v=20"></script>
+<script src="figures.js?v=20"></script>
+</body>
+</html>
