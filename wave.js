@@ -199,5 +199,7 @@
     get landed() { return this.r > this.last + 25; }
     hits() { return this.d.map((d, i) => this.missed.includes(i) ? 0 : smooth(d - 4, d + 22, this.r) * (1 - smooth(this.last + 260, this.last + 420, this.r))); }
   }
-  window.Wave = { Field, Clap, solve, MIC_R, C, MICS, COL, INK, PAPER, RAD, clamp, smooth, lerp, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  /* The angle nearest to `from` that points the same way as `to`, so the turret takes the short way round */
+  const turn = (from, to) => from + (((to - from) % 360) + 540) % 360 - 180;
+  window.Wave = { turn, Field, Clap, solve, MIC_R, C, MICS, COL, INK, PAPER, RAD, clamp, smooth, lerp, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
 })();

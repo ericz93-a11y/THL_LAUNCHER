@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
 </section>
 
 <section class="sim" aria-labelledby="simh">
-  <div class="head duo"><h2 id="simh">Interactive simulation</h2><p class="lede">Select any point around the turret to simulate a clap. The simulation runs in slow motion and uses the same direction calculation as the Pico.</p></div>
+  <div class="head duo"><h2 id="simh">Interactive simulation</h2><p class="lede">Select any point around the turret to simulate a clap. The simulation runs in slow motion and uses the same direction calculation as the Pico. It shows the planned 360° servo; the current servo turns up to 80° on each side.</p></div>
   <canvas id="sim" role="img" aria-label="Simulated turret seen from above"></canvas>
   <div class="simbar">
     <div><label for="dir">Clap direction: <output id="dirout"></output></label><input id="dir" type="range" min="-180" max="180" value="-35"></div>
@@ -80,8 +80,8 @@
 </main>
 
 <footer><span>THL, Triangular Harmonic Launcher</span><span>ENGR 1050, University of Pennsylvania, Fall 2026</span></footer>
-<script src="wave.js?v=20"></script>
-<script src="figures.js?v=20"></script>
-<script src="sim.js?v=20"></script>
+<script src="wave.js?v=21"></script>
+<script src="figures.js?v=21"></script>
+<script src="sim.js?v=21"></script>
 </body>
 </html>

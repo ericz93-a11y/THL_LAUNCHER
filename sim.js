@@ -1,6 +1,6 @@
 /* Simulator on the demo page. Tap to clap, or use the slider and button. */
 (() => {
-  const { Field, Clap, clamp, smooth } = Wave;
+  const { Field, Clap, smooth, turn } = Wave;
   const cv = document.querySelector('#sim'), out = document.querySelector('#simout');
   const dir = document.querySelector('#dir'), dirout = document.querySelector('#dirout'), miss = document.querySelector('#miss');
   const f = new Field(cv, (w, h) => ({
@@ -16,9 +16,8 @@
   function report(c) {
     const t = c.times.map((v, i) => c.missed.includes(i) ? "'--'" : `'${Math.round(v)}'`).join(', ');
     const b = Math.round(c.bearing);
-    const reach = Math.abs(b) <= 80;
-    if (c.heard && reach) aim = c.bearing;
-    out.textContent = `times us: [${t}] -> ` + (!c.heard ? 'ignored, missed detection on one microphone' : reach ? `bearing ${b} deg, aiming` : `bearing ${b} deg, outside the 80 degree servo range`);
+    if (c.heard) aim = turn(deg, c.bearing);
+    out.textContent = `times us: [${t}] -> ` + (!c.heard ? 'ignored, missed detection on one microphone' : `bearing ${b} deg, aiming`);
   }
   cv.addEventListener('click', e => {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;

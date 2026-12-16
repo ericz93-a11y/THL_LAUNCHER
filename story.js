@@ -1,6 +1,6 @@
 /* Overview page: scroll position is the clock. One real bench reading, 0 / 283 / 549 µs. */
 (() => {
-  const { Field, Clap, smooth, lerp, clamp, MIC_R, C, RAD, still } = Wave;
+  const { Field, Clap, smooth, lerp, clamp, MIC_R, C, RAD, still, turn } = Wave;
   const cv = document.querySelector('#story'), stage = document.querySelector('.stage');
   const copies = [...document.querySelectorAll('.copy')], last = copies.length - 1;
   const READ = [0, 283, 549], ANSWER = 29;
@@ -76,7 +76,7 @@
     const dt = Math.min(0.04, (now - prev) / 1000 || 0); prev = now;
     if (p < 0.5) {
       const speed = Math.max(340, f.w * 0.36);
-      for (const c of claps) { c.step(dt, speed); if (c.landed && c.heard && !c.used) { c.used = true; if (Math.abs(c.bearing) <= 80) aim = c.bearing; } }
+      for (const c of claps) { c.step(dt, speed); if (c.landed && c.heard && !c.used) { c.used = true; aim = turn(deg, c.bearing); } }
       claps = claps.filter(c => !c.done);
       const moving = claps.length || Math.abs(aim - deg) > 0.05;
       deg += (aim - deg) * (1 - Math.exp(-dt * 9));
