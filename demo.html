@@ -19,7 +19,7 @@
 <main id="main" class="page">
 <header class="head duo">
   <h1>Final demo</h1>
-  <p class="lede">A person claps once from one to two meters away. The turret detects the sound, calculates its direction, turns to face the person and launches a hand sanitizer packet toward them.</p>
+  <p class="lede">A person claps once from one to two meters away. The turret detects the sound, calculates its direction, turns to face the person and is designed to launch a hand sanitizer packet toward them.</p>
 </header>
 
 <section class="section split demo" style="padding-top:0">
@@ -34,7 +34,7 @@
       <li>The Pico records each arrival time relative to the first microphone.</li>
       <li>The program checks that the times are physically possible and finds the direction that fits them best.</li>
       <li>The servo rotates the turret to that direction, up to 80° on each side.</li>
-      <li>The launcher’s two counter-rotating rollers fire a hand sanitizer packet toward the source.</li>
+      <li>The launcher’s two counter-rotating rollers would then fire a hand sanitizer packet toward the source. This step was not working by the deadline.</li>
       <li>After a short delay to ignore echoes, the system listens for the next clap.</li>
     </ol>
   </div>
@@ -42,7 +42,7 @@
     <h2>Performance</h2>
     <div class="stack">
     <div><h3>Reliable operation</h3><p>The turret turns to the correct direction when all three microphones detect the clap. Loud, sharp claps made from slightly above the board give the best results.</p></div>
-    <div><h3>Limitations</h3><p>The sensors have no amplifier, so a quiet clap may not trigger the farthest one. Sound from below the board is blocked by the base.</p></div>
+    <div><h3>Limitations</h3><p>The sensors have no amplifier, so a quiet clap may not trigger the farthest one. Sound from below the board is blocked by the base. The launcher did not fire a packet by the deadline, so the demo shows detection and aiming only.</p></div>
     <div><h3>Accuracy testing</h3><p>Accuracy has not yet been measured formally. The planned test compares the calculated angle with claps from marked positions every 30 to 45 degrees.</p></div>
     </div>
   </div>
