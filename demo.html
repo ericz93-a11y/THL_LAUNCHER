@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=25">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,8 +42,14 @@
     <h2>Performance</h2>
     <div class="stack">
     <div><h3>Reliable operation</h3><p>The turret turns to the correct direction when all three microphones detect the clap. Loud, sharp claps made from slightly above the board give the best results.</p></div>
-    <div><h3>Limitations</h3><p>The sensors have no amplifier, so a quiet clap may not trigger the farthest one. Sound from below the board is blocked by the base. The launcher did not fire a packet by the deadline, so the demo shows detection and aiming only.</p></div>
+    <div><h3>Limitations</h3><p>The sensors have no amplifier, so a quiet clap may not trigger the farthest one. Sound from below the board is blocked by the base.</p></div>
+    <div><h3>Launcher</h3><p>The launcher is fully assembled and turns with the turret, but it was not able to fire a packet by the project deadline, so the demo shows detection and aiming only. In principle the design works: rollers spinning in opposite directions grip anything fed between them and throw it out the front, the same way a pitching machine throws a ball. The remaining work is getting the rollers up to speed and tuning the gap so they grip the packet firmly.</p></div>
     <div><h3>Accuracy testing</h3><p>Accuracy has not yet been measured formally. The planned test compares the calculated angle with claps from marked positions every 30 to 45 degrees.</p></div>
+    <h3>Bench test results</h3>
+<pre tabindex="0" aria-label="Bench test results">[0, 283, 549] µs   ->  29 deg   <i># 29° left</i>
+[0, 437, 416] µs   ->  -2 deg   <i># 2° right</i>
+[0, 106, 823] µs   ->  ignored  <i># over the 770 µs limit</i></pre>
+    <p class="note">Arrival times at Mics 1, 2 and 3 recorded in three bench tests, with the direction the program calculates for each.</p>
     </div>
   </div>
 </section>
@@ -84,8 +90,8 @@
 </main>
 
 <footer><span>THL, Triangular Harmonic Launcher</span><span>ENGR 1050, University of Pennsylvania, Fall 2026</span></footer>
-<script src="wave.js?v=23"></script>
-<script src="figures.js?v=23"></script>
-<script src="sim.js?v=23"></script>
+<script src="wave.js?v=25"></script>
+<script src="figures.js?v=25"></script>
+<script src="sim.js?v=25"></script>
 </body>
 </html>

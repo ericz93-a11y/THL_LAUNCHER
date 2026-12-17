@@ -114,6 +114,7 @@ button:hover { background: var(--heard); }
 
 /* Photos and videos. An odd last item in a gallery takes the full row. */
 .gallery > .media:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gallery > .media:last-child:nth-child(odd) img { width: auto; max-width: 100%; max-height: 60vh; }
 .media { margin: 0; min-width: 0; }
 .media.large #video video { max-height: 80vh; width: auto; max-width: 100%; }
 .media img { height: auto; }
