@@ -112,14 +112,11 @@ button:hover { background: var(--heard); }
 .control output, .simbar output { font-weight: 400; color: var(--soft); }
 #sensout { color: var(--ink); margin-top: .5rem; min-height: 3.2em; }
 
-/* Photo and video slots: the placeholder disappears when the file exists. */
+/* Photos and videos. An odd last item in a gallery takes the full row. */
+.gallery > .media:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .media { margin: 0; min-width: 0; }
-.slot { padding: 1.15rem 1.4rem; background: var(--raise); }
-.slot p { color: var(--ink); line-height: 1.4; max-width: none; }
-.slot small { font-size: 1rem; color: var(--soft); display: block; }
-.slot + figcaption { display: none; }
-.media.large .slot { aspect-ratio: 5 / 2; display: flex; align-items: flex-end; }
-#video video { max-height: 80vh; width: auto; max-width: 100%; }
+.media.large #video video { max-height: 80vh; width: auto; max-width: 100%; }
+.media img { height: auto; }
 .media img, .media video { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; object-position: left; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 3rem); }
 .section > .gallery { margin-top: clamp(2rem, 3.2vw, 3rem); }

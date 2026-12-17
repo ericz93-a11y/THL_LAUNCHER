@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=23">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -19,12 +19,12 @@
 <main id="main" class="page">
 <header class="head duo">
   <h1>Final demo</h1>
-  <p class="lede">A person claps once from one to two meters away. The turret detects the sound, calculates its direction, turns to face the person and launches a small packet toward them.</p>
+  <p class="lede">A person claps once from one to two meters away. The turret detects the sound, calculates its direction, turns to face the person and launches a hand sanitizer packet toward them.</p>
 </header>
 
 <section class="section split demo" style="padding-top:0">
-  <figure class="media" data-media="demo-photo">
-  <div class="slot"><p>The turret responding to a clap<small>Photo coming soon</small></p></div>
+  <figure class="media">
+  <img src="media/demo-photo.jpg" alt="Bench test: a clap from the front of the board, with the servo at the center and Mic 1 at the far edge." width="1080" height="1755" loading="lazy" decoding="async">
   <figcaption>Bench test: a clap from the front of the board, with the servo at the center and Mic 1 at the far edge.</figcaption>
 </figure>
   <div>
@@ -34,7 +34,7 @@
       <li>The Pico records each arrival time relative to the first microphone.</li>
       <li>The program checks that the times are physically possible and finds the direction that fits them best.</li>
       <li>The servo rotates the turret to that direction, up to 80° on each side.</li>
-      <li>The launcher’s two motorized wheels launch a small flat packet toward the source.</li>
+      <li>The launcher’s two counter-rotating rollers fire a hand sanitizer packet toward the source.</li>
       <li>After a short delay to ignore echoes, the system listens for the next clap.</li>
     </ol>
   </div>
@@ -53,9 +53,20 @@
     <h2>Demo video</h2>
     <p>A person claps from two positions. After each clap, the system calculates the direction and the servo turns toward the sound. The white pointer on the servo shows the direction.</p>
   </div>
-  <figure class="media" data-media="final-demo">
-  <div class="slot"><p>The turret responding to a clap<small>Video coming soon</small></p></div>
+  <figure class="media">
+  <video src="media/final-demo.mp4" controls playsinline preload="metadata" aria-label="The pointer turns left after the first clap and right after the second."></video>
   <figcaption>The pointer turns left after the first clap and right after the second.</figcaption>
+</figure>
+</section>
+
+<section class="section split" id="build">
+  <div class="stick">
+    <h2>Completed build</h2>
+    <p>The launcher sits on the servo at the center of the base, with the three microphones around it and the Pico and breadboard behind.</p>
+  </div>
+  <figure class="media">
+  <img src="media/build.jpg" alt="The completed turret with the launcher mounted." width="1500" height="1350" loading="lazy" decoding="async">
+  <figcaption>The completed turret with the launcher mounted.</figcaption>
 </figure>
 </section>
 
@@ -70,18 +81,11 @@
   <p class="simout" id="simout" role="status"></p>
 </section>
 
-<section class="section">
-  <h2>Completed build</h2>
-  <div class="one"><figure class="media" data-media="build">
-  <div class="slot"><p>Completed turret<small>Photo coming soon</small></p></div>
-  <figcaption>The completed turret.</figcaption>
-</figure></div>
-</section>
 </main>
 
 <footer><span>THL, Triangular Harmonic Launcher</span><span>ENGR 1050, University of Pennsylvania, Fall 2026</span></footer>
-<script src="wave.js?v=21"></script>
-<script src="figures.js?v=21"></script>
-<script src="sim.js?v=21"></script>
+<script src="wave.js?v=23"></script>
+<script src="figures.js?v=23"></script>
+<script src="sim.js?v=23"></script>
 </body>
 </html>

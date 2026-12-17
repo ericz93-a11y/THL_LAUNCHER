@@ -1,4 +1,4 @@
-/* Small explanatory figures, plus the photo and video slots. */
+/* Small explanatory figures. */
 (() => {
   const { COL, INK, PAPER } = Wave, DIM = '#5c5c5c';
   const NS = 'http://www.w3.org/2000/svg';
@@ -7,22 +7,6 @@
     s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); s.innerHTML = inner; host.prepend(s);
   };
   const $ = q => document.querySelector(q);
-
-  /* Photos and videos: put media/NAME.mp4 (or .jpg, .png ...) in the folder and it appears here. */
-  const TYPES = ['mp4', 'jpg', 'jpeg', 'png'];
-  document.querySelectorAll('[data-media]').forEach(fig => {
-    const name = fig.dataset.media, types = name === 'final-demo' ? ['mp4'] : TYPES, text = fig.querySelector('figcaption').textContent;
-    const attempt = i => {
-      if (i >= types.length) return;
-      const video = i < 1, el = document.createElement(video ? 'video' : 'img');
-      const show = () => fig.querySelector('.slot')?.replaceWith(el);
-      if (video) { el.controls = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('aria-label', text); el.onloadedmetadata = show; }
-      else { el.alt = text; el.onload = show; }
-      el.onerror = () => attempt(i + 1);
-      el.src = `media/${name}.${types[i]}`;
-    };
-    attempt(0);
-  });
 
   /* Bench readings on one shared time axis */
   document.querySelectorAll('.reading').forEach(row => {

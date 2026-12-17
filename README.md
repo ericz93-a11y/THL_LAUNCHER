@@ -8,19 +8,9 @@ ENGR 1050 final project website: a turret that detects a clap with three microph
 | Components | `components.html` |
 | Final demo, with the simulator | `demo.html` |
 
-## Add photos and videos
+## Photos and videos
 
-Put a file in `media/` with one of these names and it replaces the grey placeholder. No code to change. Use `.mp4` for video and `.jpg` or `.png` for photos, all lowercase. Keep each video under 25 MB so GitHub accepts the upload.
-
-| File name | What to show |
-| --- | --- |
-| `final-demo.mp4` | Video of the turret turning to face claps. Appears under the photo on the Final demo page |
-| `demo-photo` | The clap test photo |
-| `build` | The completed build, including the launcher. Shown on the Components and Final demo pages |
-
-In each slot, a video is used before a photo with the same name. `mic-test` and `pico-test` hold crops of the clap test photo, and `servo-test` a close-up of the demo video. They can be replaced the same way.
-
-The Python program that runs on the Pico is `code/test_aim.py`.
+Everything shown on the site is in `media/`. The pages are generated, so to replace a photo or video, keep the same file name and type. The Pico program is `code/test_aim.py`.
 
 ## Publish
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=23">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -39,8 +39,8 @@
   </div>
   
   </div>
-  <figure class="media" data-media="mic-test">
-  <div class="slot"><p>Sound sensor during the clap test<small>Photo or video coming soon</small></p></div>
+  <figure class="media">
+  <img src="media/mic-test.jpg" alt="Clap test: Mic 1 powered at the front edge of the base, with its signal wires running to the Pico." width="640" height="360" loading="lazy" decoding="async">
   <figcaption>Clap test: Mic 1 powered at the front edge of the base, with its signal wires running to the Pico.</figcaption>
 </figure>
 </section>
@@ -55,8 +55,8 @@
   </div>
   <div class="show">
   <figure class="fig" id="picofig"><figcaption>How far off each method can be, next to the longest possible gap between two mics. In 100 µs, sound travels 34 mm. In 0.40 µs, it travels 0.14 mm.</figcaption></figure>
-  <figure class="media" data-media="pico-test">
-  <div class="slot"><p>Pico during the clap test<small>Photo or video coming soon</small></p></div>
+  <figure class="media">
+  <img src="media/pico-test.jpg" alt="Clap test: the Pico (lower left) running the program, powered over USB and connected to the sensors and servo." width="640" height="360" loading="lazy" decoding="async">
   <figcaption>Clap test: the Pico (lower left) running the program, powered over USB and connected to the sensors and servo.</figcaption>
 </figure>
   </div>
@@ -77,8 +77,8 @@
   </div>
   
   </div>
-  <figure class="media" data-media="servo-test">
-  <div class="slot"><p>Servo during the clap test<small>Photo or video coming soon</small></p></div>
+  <figure class="media">
+  <video src="media/servo-test.mp4" controls playsinline preload="metadata" aria-label="Clap test, close-up: the servo turns left after the first clap and right after the second. The marks on the base show the angle."></video>
   <figcaption>Clap test, close-up: the servo turns left after the first clap and right after the second. The marks on the base show the angle.</figcaption>
 </figure>
 </section>
@@ -92,12 +92,12 @@
     <p>The plate was designed in SolidWorks and cut from 1/4 inch MDF. The assembled base holds the sensors, servo, Pico and breadboard, with angle markings around the servo for checking its position. <a href="media/Turret_Base.pdf">View the full drawing (PDF)</a>.</p>
   </div>
   <div class="show">
-    <figure class="media" data-media="base-drawing">
-  <div class="slot"><p>SolidWorks drawing of the base<small>Drawing coming soon</small></p></div>
+    <figure class="media">
+  <img src="media/base-drawing.png" alt="SolidWorks drawing of the base, top and isometric views." width="2197" height="1487" loading="lazy" decoding="async">
   <figcaption>SolidWorks drawing of the base, top and isometric views.</figcaption>
 </figure>
-    <div class="gallery"><figure class="fig" id="basefig"><figcaption>Mic positions from above, in inches. Filled circles are in use. The outline is not to scale.</figcaption></figure><figure class="media" data-media="base-photo">
-  <div class="slot"><p>The finished base with three mics mounted<small>Photo coming soon</small></p></div>
+    <div class="gallery"><figure class="fig" id="basefig"><figcaption>Mic positions from above, in inches. Filled circles are in use. The outline is not to scale.</figcaption></figure><figure class="media">
+  <img src="media/base-photo.jpg" alt="The assembled base with the electronics mounted." width="1080" height="730" loading="lazy" decoding="async">
   <figcaption>The assembled base with the electronics mounted.</figcaption>
 </figure></div>
   </div>
@@ -106,12 +106,24 @@
 <section class="section split" id="launcher">
   <div class="stick">
     <h2>Launcher</h2>
-    <p>The launcher sits on top of the turret. When the system detects a clap, the servo turns the launcher to the calculated angle so that it faces the source. Two motorized wheels grip a small flat packet and launch it in that direction.</p>
+    <p>The launcher fires a hand sanitizer packet toward the person who clapped. It is mounted on the servo at the center of the base, so it turns with the turret and is already facing the source when it fires.</p>
+    <p>The housing is laser-cut clear acrylic, with side plates joined by interlocking tabs. Inside are two rollers, one above the other, each made of five rubber wheels on a steel axle. A small DC motor drives each roller through a pair of laser-cut gears on the outside of the side plates.</p>
+    <p>The two rollers spin in opposite directions. A packet resting in the housing behind them is pulled into the gap, gripped by both rollers and thrown out the front.</p>
   </div>
-  <div><figure class="media" data-media="build">
-  <div class="slot"><p>Launcher on the turret<small>Photo coming soon</small></p></div>
-  <figcaption>The launcher mounted on the turret.</figcaption>
-</figure></div>
+  <div class="gallery">
+    <figure class="media">
+  <img src="media/launcher-cad-1.png" alt="Exploded SolidWorks view: side plates, rollers, gears and one drive motor." width="1411" height="970" loading="lazy" decoding="async">
+  <figcaption>Exploded SolidWorks view: side plates, rollers, gears and one drive motor.</figcaption>
+</figure>
+    <figure class="media">
+  <img src="media/launcher-cad-2.png" alt="The opposite side, showing both drive motors and the gear train." width="1210" height="950" loading="lazy" decoding="async">
+  <figcaption>The opposite side, showing both drive motors and the gear train.</figcaption>
+</figure>
+    <figure class="media">
+  <img src="media/build.jpg" alt="The finished launcher mounted on the servo, with the microphones on the base below." width="1500" height="1350" loading="lazy" decoding="async">
+  <figcaption>The finished launcher mounted on the servo, with the microphones on the base below.</figcaption>
+</figure>
+  </div>
 </section>
 
 <section class="section split" id="code">
@@ -187,13 +199,14 @@ for d in range(360):
 <section class="section split" id="planned">
   <h2>Future work</h2>
   <div>
+    <p><strong>Full rotation.</strong> The current servo turns 80° to each side, so claps from behind the turret are out of range. Replacing it with a positional 360° servo would let the launcher face any direction. The simulation on the Final demo page already shows this.</p>
     <p><strong>Six microphones.</strong> In simulation, using all six slots made the direction about 1.5 times more accurate and allowed the program to exclude a faulty reading.</p>
   </div>
 </section>
 </main>
 
 <footer><span>THL, Triangular Harmonic Launcher</span><span>ENGR 1050, University of Pennsylvania, Fall 2026</span></footer>
-<script src="wave.js?v=21"></script>
-<script src="figures.js?v=21"></script>
+<script src="wave.js?v=23"></script>
+<script src="figures.js?v=23"></script>
 </body>
 </html>
